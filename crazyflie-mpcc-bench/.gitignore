@@ -1,0 +1,27 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# acados generated C-code and shared libraries
+c_generated_code/
+acados_ocp/
+*.so
+*.o
+*.dylib
+
+# ROS / Build artifacts (if running inside a ROS 2 workspace)
+build/
+install/
+log/
+.colcon/
+
+# Raw simulation data logs (keep only scripts and final plotted figures)
+*.bag
+*.db3
+*.log
+logs/
+*.csv_raw

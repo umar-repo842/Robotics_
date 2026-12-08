@@ -1,0 +1,46 @@
+# Crazyflie Free-Speed MPCC & 4-PID Benchmark Configuration
+# Reference circle: center = (-1.0, 0.0, 1.0) m, radius = 1.0 m, start = (0.0, 0.0, 1.0) m
+
+mpcc:
+  # OCP Discretization & Horizon
+  horizon_N: 60              # Prediction steps (N * dt = 1.2 s look-ahead)
+  dt: 0.02                   # Sampling period [s] (50 Hz control loop)
+
+  # Quadrotor Plant Parameters
+  gravity: 9.81              # [m/s^2]
+  tau_att: 0.18              # 1st-order inner attitude time constant [s]
+  k_linear: 0.01             # Linear air drag coefficient [1/s]
+  max_angle_deg: 30.0        # Hard roll/pitch command box limit [deg]
+  uz_bounds: [1.0, 15.49]    # Body thrust acceleration bounds [m/s^2]
+  vs_bounds: [0.0, 3.0]      # Virtual path speed bounds [m/s]
+  dvs_bounds: [-3.0, 3.0]    # Virtual path acceleration bounds [m/s^2]
+  Thover: 40686.0            # Hover thrust PWM equivalent
+
+  # Velocity-Agnostic Track Cost Weights (10 s entry ramp alpha: 0.3 -> 1.0 on Qc, Ql)
+  Qc: 90.0                   # Contouring error weight (XY off-path)
+  Qc_z: 150.0                # Vertical contouring weight
+  Ql: 15.0                   # Lag error weight (tether between drone and virtual progress s)
+  Q_perp: 15.0               # Perpendicular-only XY velocity damping (zero forward speed target)
+  Q_vz: 500.0                # Vertical velocity damping
+  W_vs_reg: 0.01             # Minimal conditioner enabling linear progress reward (-mu * vs)
+  progress_reward: 0.20      # Linear progress reward mu (self-selected ~0.93 m/s on r=1.0 m)
+
+  # Control Effort Weights [dtheta, dphi, uz, dvs]
+  R_dtheta: 1.5
+  R_dphi: 1.5
+  R_uz: 1.0
+  R_dvs: 1.0
+
+  # Simulation Attitude Bridge Cascade (Webots Roll/Pitch calibrated to tau_att ~ 0.18 s)
+  rp_kp_att: 6.0
+  rp_kp_rate: 0.60
+
+pid_baseline:
+  target_x: 0.0
+  target_y: 0.0
+  target_z: 1.0
+  yaw_d: 0.0
+  circle_radius: 1.0
+  circle_speed: 0.30         # Fixed reference speed [m/s]
+  hover_wait_sec: 20.0
+  filter_alpha: 0.5
